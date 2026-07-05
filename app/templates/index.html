@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}VideoDrop — Download Any Video{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">⚡ Fast · Free · No account needed</div>
+  <h1 class="hero-title">Drop a link.<br/>Take the video.</h1>
+  <p class="hero-sub">Paste any public video URL from YouTube, TikTok, Instagram, Vimeo and more. Download as video or audio instantly.</p>
+</section>
+
+<!-- ── DOWNLOAD CARD ──────────────────────────────────────────── -->
+<section class="downloader-wrap">
+  <div class="downloader-card" id="downloaderCard">
+
+    <!-- Input row -->
+    <div class="input-group" id="inputGroup">
+      <div class="url-input-wrap">
+        <span class="url-icon">🔗</span>
+        <input
+          type="url"
+          id="urlInput"
+          class="url-input"
+          placeholder="https://youtube.com/watch?v=..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="paste-btn" id="pasteBtn" title="Paste from clipboard">📋</button>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div class="inline-error" id="inlineError" hidden></div>
+
+    <!-- Preview area (shown after URL is entered) -->
+    <div class="preview-area" id="previewArea" hidden>
+      <div class="preview-thumb-wrap">
+        <img id="previewThumb" src="" alt="thumbnail" class="preview-thumb"/>
+        <span class="preview-duration" id="previewDuration"></span>
+      </div>
+      <div class="preview-info">
+        <span class="preview-platform" id="previewPlatform"></span>
+        <p  class="preview-title"    id="previewTitle"></p>
+        <p  class="preview-uploader" id="previewUploader"></p>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-row" id="actionRow">
+      <button class="btn-fetch" id="fetchBtn">Preview</button>
+      <button class="btn-dl-video" id="dlVideoBtn" hidden>
+        <span class="btn-icon">⬇</span> Download Video
+      </button>
+      <button class="btn-dl-audio" id="dlAudioBtn" hidden>
+        <span class="btn-icon">🎵</span> Audio Only
+      </button>
+    </div>
+
+    <!-- Progress / loading -->
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">Fetching info…</p>
+    </div>
+
+    <!-- Success result -->
+    <div class="result-box" id="resultBox" hidden>
+      <div class="result-check">✓</div>
+      <div class="result-info">
+        <p class="result-title"    id="resultTitle"></p>
+        <p class="result-meta"     id="resultMeta"></p>
+      </div>
+      <button class="result-again" id="resultAgain">Download another</button>
+    </div>
+
+  </div><!-- /downloader-card -->
+</section>
+
+<!-- ── SUPPORTED PLATFORMS ────────────────────────────────────── -->
+<section class="platforms-wrap">
+  <p class="platforms-label">Works with</p>
+  <div class="platforms-row">
+    {% for p in [
+      ('▶', 'YouTube'),   ('📸','Instagram'), ('🎵','TikTok'),
+      ('🎬','Vimeo'),     ('🐦','Twitter'),   ('👽','Reddit'),
+      ('📅','Facebook'),  ('🎞','Dailymotion'),('🎧','SoundCloud')
+    ] %}
+    <div class="platform-pill">{{ p[0] }} {{ p[1] }}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="steps-wrap">
+  <h2 class="steps-title">How it works</h2>
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Paste the URL</h3>
+        <p>Copy any public video link and paste it into the input field above.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Preview &amp; Choose</h3>
+        <p>Click Preview to see the title and thumbnail, then choose Video or Audio.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Download instantly</h3>
+        <p>The file is processed and saved to the server downloads folder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

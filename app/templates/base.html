@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}VideoDrop{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">▼</span>
+      <span class="logo-text">Video<em>Drop</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="/"        class="nav-link {% if request.endpoint == 'main.index'   %}active{% endif %}">Download</a>
+      <a href="/history" class="nav-link {% if request.endpoint == 'main.history_page' %}active{% endif %}">History</a>
+    </div>
+    <button class="nav-mobile-btn" id="mobileBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="/"        class="drawer-link">Download</a>
+  <a href="/history" class="drawer-link">History</a>
+</div>
+
+<!-- ── MAIN ─────────────────────────────────────────────────── -->
+<main class="main">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── TOAST ─────────────────────────────────────────────────── -->
+<div id="toast-root"></div>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">▼ VideoDrop</span>
+    <span class="footer-note">Powered by yt-dlp · For personal use only</span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

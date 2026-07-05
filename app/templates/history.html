@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}VideoDrop — History{% endblock %}
+
+{% block content %}
+
+<section class="hist-hero">
+  <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.5rem)">Download History</h1>
+  <p class="hero-sub">Your last 50 downloaded videos and audio files.</p>
+</section>
+
+<section class="hist-wrap">
+
+  <!-- Controls bar -->
+  <div class="hist-controls">
+    <div class="hist-count-wrap">
+      <span class="hist-count" id="histCount">Loading…</span>
+    </div>
+    <button class="btn-clear" id="clearBtn">🗑 Clear All</button>
+  </div>
+
+  <!-- Loading state -->
+  <div class="hist-loading" id="histLoading">
+    <div class="spinner-ring"></div>
+    <p>Loading history…</p>
+  </div>
+
+  <!-- Empty state -->
+  <div class="hist-empty" id="histEmpty" hidden>
+    <div class="empty-icon">📭</div>
+    <h3>Nothing here yet</h3>
+    <p>Go <a href="/">download something</a> and it will appear here.</p>
+  </div>
+
+  <!-- History grid -->
+  <div class="hist-grid" id="histGrid"></div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", loadHistory);
+
+  async function loadHistory() {
+    const grid    = document.getElementById("histGrid");
+    const loading = document.getElementById("histLoading");
+    const empty   = document.getElementById("histEmpty");
+    const count   = document.getElementById("histCount");
+
+    try {
+      const res  = await fetch("/api/history?limit=50");
+      const data = await res.json();
+      loading.hidden = true;
+
+      if (!data.history || !data.history.length) {
+        empty.hidden = false;
+        count.textContent = "0 downloads";
+        return;
+      }
+
+      count.textContent = `${data.history.length} download${data.history.length > 1 ? "s" : ""}`;
+
+      grid.innerHTML = data.history.map(item => `
+        <div class="hist-card">
+          <div class="hist-thumb-wrap">
+            ${item.thumbnail
+              ? `<img src="${item.thumbnail}" alt="thumb" class="hist-thumb"/>`
+              : `<div class="hist-thumb-placeholder">📹</div>`}
+            <span class="hist-type-badge hist-type-${item.media_type}">${item.media_type === "audio" ? "🎵 Audio" : "🎬 Video"}</span>
+          </div>
+          <div class="hist-info">
+            <span class="hist-platform">${item.platform}</span>
+            <p class="hist-title">${escHtml(item.title)}</p>
+            <div class="hist-meta-row">
+              ${item.duration ? `<span>⏱ ${item.duration}</span>` : ""}
+              ${item.filesize ? `<span>📦 ${item.filesize}</span>` : ""}
+              <span>📅 ${item.created_at}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+    } catch (e) {
+      loading.hidden = true;
+      count.textContent = "Error loading";
+      showToast("Could not load history.", "error");
+    }
+  }
+
+  function escHtml(str) {
+    const d = document.createElement("div");
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  document.getElementById("clearBtn").addEventListener("click", async () => {
+    if (!confirm("Clear all download history? This cannot be undone.")) return;
+    await fetch("/api/history", { method: "DELETE" });
+    document.getElementById("histGrid").innerHTML = "";
+    document.getElementById("histEmpty").hidden  = false;
+    document.getElementById("histCount").textContent = "0 downloads";
+    showToast("History cleared.", "success");
+  });
+</script>
+{% endblock %}
